@@ -8,3 +8,14 @@ outputs_dev/
 
 # Course lecture slides: local reference only, not ours to publish
 lectures/
+
+# Write-ups and dev notes live outside the code release
+paper/
+slides/
+docs/
+outputs/
+VALIDATION*.md
+PROMPT_V7*.md
+LEARN.md
+DOMINATOR.md
+validation_summary.json

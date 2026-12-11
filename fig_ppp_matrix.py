@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 RR = Path("outputs_dev/dom_rr")
-OUT = Path("paper/figures/ppp_matrix_paper.pdf")
+OUT = Path("outputs_dev/figures/ppp_matrix.pdf")
 COACHES = ["Calculator", "Dominator", "Opus", "Scripted"]
 INK, MUTED = "#2b3646", "#3d4a5c"
 
@@ -46,7 +46,8 @@ def main(opus_dir):
     ax.set_xticks(range(len(COACHES)), COACHES, fontsize=8.5, rotation=30, ha="right", rotation_mode="anchor"); ax.set_yticks(range(len(COACHES)), COACHES, fontsize=8.5)
     ax.tick_params(length=0); ax.set_xlabel("Defense"); ax.set_ylabel("Offense")
     for s in ax.spines.values(): s.set_visible(False)
-    fg.tight_layout(); fg.savefig(OUT); fg.savefig("/tmp/ppp_matrix_paper.png", dpi=200)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    fg.tight_layout(); fg.savefig(OUT); fg.savefig(OUT.with_suffix(".png"), dpi=200)
     print("\n".join(f"{o:10} " + " ".join("  -- " if np.isnan(v) else f"{v:.3f}" for v in row) for o, row in zip(COACHES, M)))
 
 if __name__ == "__main__":

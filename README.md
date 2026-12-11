@@ -37,7 +37,7 @@ Games won, games to 10 (Opus: games to 5):
 | Opus vs Opus | 10 | 5–5 |
 | Opus vs Dominator | 10 | 3–7 |
 
-The Calculator, Dominator and Scripted numbers come from the round-robin records in `outputs_dev/dom_rr/` (20 games per order, seeds 1700–1719, pressure 0.1, reach objective), produced from commit `08b53e0`; the simulation code is unchanged at `655836e`. The self-play and Opus numbers, and the 95% bootstrap intervals, are in Table II of [`paper/report.tex`](paper/report.tex); Opus vs Opus pools both sides (72 points in 146 possessions). With 10 games per matchup, we read Opus–Calculator as a tie, not a ranking.
+The Calculator, Dominator and Scripted numbers come from the round-robin records in `outputs_dev/dom_rr/` (20 games per order, seeds 1700–1719, pressure 0.1, reach objective), produced from commit `08b53e0`; the simulation code is unchanged at `655836e`. The self-play and Opus numbers come from the Opus game records (`scripts/opus.sh`); Opus vs Opus pools both sides (72 points in 146 possessions). With 10 games per matchup, we read Opus–Calculator as a tie, not a ranking.
 
 ## The game
 
@@ -80,24 +80,18 @@ The Dominator vs Calculator clip is at the top of this page. Opus game records a
 
 ## Reproduce
 
-Python 3.12 with [uv](https://docs.astral.sh/uv/); ffmpeg on `PATH` for video.
+Python 3.12 with [uv](https://docs.astral.sh/uv/); ffmpeg on `PATH` for video. Results go to `outputs_dev/` (gitignored).
 
 ```sh
 uv sync
 uv run python -m unittest
+scripts/round_robin.sh          # Calculator, Dominator, Scripted round robin + table (first run solves the abstract game, a few minutes)
+scripts/opus.sh Calculator      # Opus games vs one opponent (also Scripted, Dominator, LLM); needs an authenticated `claude` CLI
+scripts/ablations.sh            # defensive-pressure sweep used for calibration
+scripts/figures.sh              # results matrix and highlight clips
 ```
 
-Round robin (one order of one pairing; repeat with `--team0`/`--team1` swapped and for each pairing). The first run solves the abstract game, which takes a few minutes:
-
-```sh
-uv run python full_game.py --team0 Dominator --team1 Calculator --n 20 --jobs 4 \
-  --samples 4 --pressure 0.1 --objective reach --seed 1700 --out outputs_dev/dom_rr
-uv run python report_dominator.py outputs_dev/dom_rr     # round-robin table
-uv run python make_clips.py                               # clips in media/
-uv run python make_clips.py --survey                      # re-derive the clip picks
-```
-
-Opus games need an authenticated `claude` CLI and `--team0 LLM --model opus`; they make one model call per decision.
+Any single matchup: `uv run python full_game.py --team0 Dominator --team1 Calculator --n 20 --pressure 0.1 --objective reach --seed 1700 --out outputs_dev/dom_rr`. Opus makes one model call per decision.
 
 ## Repo map
 
@@ -105,14 +99,16 @@ Opus games need an authenticated `claude` CLI and `--team0 LLM --model opus`; th
 |---|---|
 | `full_game.py` | Full games to 10: engine, catch model, Calculator solver (value iteration, attractors) and the match runner for any two coaches, incl. the LLM |
 | `dominator.py` | Dominator playbook coach |
+| `learning.py` | LLM session and prompt handling |
 | `joint_calculator.py`, `force.py` | Joint-move resolution and sampled transitions; force-flick rules |
-| `ultimate.py` | Earlier one-possession benchmark, still used for shared helpers |
+| `ultimate.py`, `replay.py` | Earlier one-possession benchmark, still used for shared helpers |
+| `calibrate.py`, `calibrate_force.py` | Pressure calibration against UFA rates |
 | `render_full.py`, `make_clips.py` | Broadcast renderer and the highlight clips |
-| `report_dominator.py`, `report_final.py` | Round-robin tables and figures |
+| `report_dominator.py`, `report_final.py`, `fig_ppp_matrix.py` | Round-robin tables and figures |
+| `scripts/` | One-command reruns |
 | `data/` | UFA 2025 throws and the catch-curve fit (`THROWS.md`) |
-| `paper/`, `slides/` | Final report and slides |
 | `media/` | Clips, GIFs and README figures |
-| `docs/DEV_NOTES.md` | The earlier development log (former README) |
+| `test_*.py` | Unit tests |
 
 ## Team
 
