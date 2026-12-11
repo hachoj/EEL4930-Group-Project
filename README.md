@@ -83,32 +83,24 @@ The Dominator vs Calculator clip is at the top of this page. Opus game records a
 Python 3.12 with [uv](https://docs.astral.sh/uv/); ffmpeg on `PATH` for video. Results go to `outputs_dev/` (gitignored).
 
 ```sh
-uv sync
-uv run python -m unittest
-scripts/round_robin.sh          # Calculator, Dominator, Scripted round robin + table (first run solves the abstract game, a few minutes)
+./run_all.sh                    # tests, round robin, pressure sweep, figures and clips (no LLM)
 scripts/opus.sh Calculator      # Opus games vs one opponent (also Scripted, Dominator, LLM); needs an authenticated `claude` CLI
-scripts/ablations.sh            # defensive-pressure sweep used for calibration
-scripts/figures.sh              # results matrix and highlight clips
 ```
 
-Any single matchup: `uv run python full_game.py --team0 Dominator --team1 Calculator --n 20 --pressure 0.1 --objective reach --seed 1700 --out outputs_dev/dom_rr`. Opus makes one model call per decision.
+Each step also runs alone from `scripts/`. A single matchup: `PYTHONPATH=src uv run python src/full_game.py --team0 Dominator --team1 Calculator --n 20 --pressure 0.1 --objective reach --seed 1700 --out outputs_dev/dom_rr`. The first run solves the abstract game (a few minutes); Opus makes one model call per decision.
 
 ## Repo map
 
 | Path | What it is |
 |---|---|
-| `full_game.py` | Full games to 10: engine, catch model, Calculator solver (value iteration, attractors) and the match runner for any two coaches, incl. the LLM |
-| `dominator.py` | Dominator playbook coach |
-| `learning.py` | LLM session and prompt handling |
-| `joint_calculator.py`, `force.py` | Joint-move resolution and sampled transitions; force-flick rules |
-| `ultimate.py`, `replay.py` | Earlier one-possession benchmark, still used for shared helpers |
-| `calibrate.py`, `calibrate_force.py` | Pressure calibration against UFA rates |
-| `render_full.py`, `make_clips.py` | Broadcast renderer and the highlight clips |
-| `report_dominator.py`, `report_final.py`, `fig_ppp_matrix.py` | Round-robin tables and figures |
-| `scripts/` | One-command reruns |
+| `run_all.sh` | Reruns everything that needs no LLM |
+| `src/full_game.py` | Engine, catch model, Calculator solver (value iteration, attractors) and the match runner for any two coaches |
+| `src/dominator.py`, `src/learning.py` | Dominator playbook; LLM session and prompts |
+| `src/` (rest) | Shared helpers, calibration, renderer, clips, tables and figures |
+| `scripts/` | Round robin, Opus games, pressure sweep, figures |
+| `tests/` | Unit tests |
 | `data/` | UFA 2025 throws and the catch-curve fit (`THROWS.md`) |
 | `media/` | Clips, GIFs and README figures |
-| `test_*.py` | Unit tests |
 
 ## Team
 

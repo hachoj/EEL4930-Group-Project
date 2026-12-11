@@ -8,3 +8,7 @@ dependencies = [
     "pillow",
     "scipy>=1.18.1",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -9,6 +9,8 @@ import full_game as f
 class BroadcastTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        src=Path('outputs_dev/v7/Calculator_vs_Scripted_games.json')
+        if not src.exists(): raise unittest.SkipTest('needs recorded games in outputs_dev/v7')
         cls.game=json.loads(Path('outputs_dev/v7/Calculator_vs_Scripted_games.json').read_text())[0]
         cls.rows=r.absolute_records(cls.game)
 
