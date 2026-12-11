@@ -12,15 +12,15 @@ EEL4930 final project. We put four coaches into one turn-based 3v3 ultimate fris
 
 ## Results
 
-**Short answer.** The solved coach beats the scripted baseline in 37 of 40 games. Opus, which sees only a sketch of the field, plays it level: 5–5 over 10 games. A hand-written playbook (the Dominator) is the strongest offense and beats the solved coach in 25 of 40 games.
+**Short answer.** The solved coach beats the scripted baseline in 37 of 40 games. Opus, which sees only a sketch of the field, plays it level: 5–5 over 10 games. A hand-written playbook (the Dominator) is the strongest offense and beats the solved coach in 25 of 40 games and Opus 7–3.
 
 Points per possession (PPP) on offense, pooled over both orders of each pairing. Rows are the offense and columns the defense. The Dominator defends with Scripted's man defense, so its column measures that defense.
 
 | Offense ↓ / Defense → | Calculator | Opus | Scripted | Dominator |
 |---|---|---|---|---|
 | **Calculator** | 0.62 | 0.55 | 0.66 | 0.63 |
-| **Dominator** | **0.70** | – | **0.72** | 0.66 |
-| **Opus** | 0.51 | 0.49 | 0.58 | – |
+| **Dominator** | **0.70** | 0.60 | **0.72** | 0.66 |
+| **Opus** | 0.51 | 0.49 | 0.58 | 0.42 |
 | **Scripted** | 0.44 | 0.39 | 0.41 | 0.37 |
 
 <img src="media/ppp_matrix.png" alt="Points per possession, offense by defense, all four coaches" width="520">
@@ -35,8 +35,9 @@ Games won, games to 10 (Opus: games to 5):
 | Opus vs Calculator | 10 | 5–5 |
 | Opus vs Scripted | 10 | 7–3 |
 | Opus vs Opus | 10 | 5–5 |
+| Opus vs Dominator | 10 | 3–7 |
 
-The Calculator, Dominator and Scripted numbers come from the round-robin records in `outputs_dev/dom_rr/` (20 games per order, seeds 1700–1719, pressure 0.1, reach objective), produced from commit `08b53e0`; the simulation code is unchanged at `655836e`. The self-play and Opus numbers, and the 95% bootstrap intervals, are in Table II of [`paper/report.tex`](paper/report.tex) at `07db975`; Opus vs Opus pools both sides (72 points in 146 possessions). With 10 games per matchup, we read Opus–Calculator as a tie, not a ranking.
+The Calculator, Dominator and Scripted numbers come from the round-robin records in `outputs_dev/dom_rr/` (20 games per order, seeds 1700–1719, pressure 0.1, reach objective), produced from commit `08b53e0`; the simulation code is unchanged at `655836e`. The self-play and Opus numbers, and the 95% bootstrap intervals, are in Table II of [`paper/report.tex`](paper/report.tex); Opus vs Opus pools both sides (72 points in 146 possessions). With 10 games per matchup, we read Opus–Calculator as a tie, not a ranking.
 
 ## The game
 

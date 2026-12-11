@@ -140,10 +140,11 @@ function figureSlide(s, file, stats) {
   figureSlide(s, A("ppp_matrix.png"), [["37 / 40", "Calculator wins vs Scripted", HEX.blue], ["25 / 40", "Dominator vs Calculator", TEAL], ["5 – 5", "Opus vs Calculator", HEX.coral]]);
 
   s = content(pres, "Dominator playbook", "dom");
-  const d = cols(3, Y, 2.8);
+  const d = cols(4, Y, 2.8);
   S.stat(s, "25 / 40", "wins vs Calculator", ...d[0], TEAL);
   S.stat(s, "39 / 40", "wins vs Scripted", ...d[1], TEAL);
-  S.stat(s, "0.70", "pts/poss. vs Calculator, the best offense", ...d[2], TEAL);
+  S.stat(s, "7 / 10", "wins vs Opus", ...d[2], TEAL);
+  S.stat(s, "0.70", "pts/poss. vs Calculator, the best offense", ...d[3], TEAL);
 
   s = content(pres, "Does the model predict reality?", "pred");
   figureSlide(s, FIG("calibration_slide.png"), [["0.87", "scored near the end zone (0.87 predicted)", HEX.blue], ["0.52", "scored from deep (0.67 predicted)", HEX.coral]]);
@@ -153,7 +154,7 @@ function figureSlide(s, file, stats) {
   S.stat(s, "5 – 5", "vs Calculator (0.51 vs 0.55 pts/poss.)", ...o[0], HEX.coral);
   S.stat(s, "7 – 3", "vs Scripted (0.58 vs 0.39 pts/poss.)", ...o[1], HEX.blue);
   S.stat(s, "5 – 5", "Opus vs Opus (0.52 vs 0.47 pts/poss.)", ...o[2], HEX.coral);
-  S.stat(s, "0", "invalid answers in 3,868 moves", ...o[3], HEX.gray);
+  S.stat(s, "3 – 7", "vs Dominator (0.42 vs 0.60 pts/poss.)", ...o[3], TEAL);
 
   s = content(pres, "Lessons and next steps", "lessons");
   const l = cols(3, Y, 2.6);

@@ -50,4 +50,4 @@ def main(opus_dir):
     print("\n".join(f"{o:10} " + " ".join("  -- " if np.isnan(v) else f"{v:.3f}" for v in row) for o, row in zip(COACHES, M)))
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "/Users/trican/.volta/agents/verena.communities.verenalabs.com/1eb28340132c9c452c5feda1faaa935026ae622ceedbf87764f64de703e2ca3d/dl/opus")
+    main(sys.argv[1] if len(sys.argv) > 1 else "outputs_dev/opus_rr")
