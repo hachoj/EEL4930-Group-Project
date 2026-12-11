@@ -71,10 +71,10 @@ Each clip is two whole points from one recorded game: a scoring drive with a dee
 | ![Opus vs Calculator](media/Opus_Calculator_highlights.gif) | ![Opus vs Scripted](media/Opus_Scripted_highlights.gif) |
 | Game 6: Opus drops a short throw and the Calculator scores; then a 9-throw Opus drive with a 43-yard shot. [MP4](media/Opus_Calculator_highlights.mp4) | Game 9: Opus throws an interception and Scripted scores; then a 9-throw Opus drive with a 32-yard shot. [MP4](media/Opus_Scripted_highlights.mp4) |
 
-| Opus vs Opus |
-|---|
-| ![Opus vs Opus](media/Opus_Opus_highlights.gif) |
-| Game 7: an interception that Opus 1 turns into a score, then a 9-throw Opus 2 drive with a 35-yard shot. [MP4](media/Opus_Opus_highlights.mp4) |
+| Opus vs Opus | Opus vs Dominator |
+|---|---|
+| ![Opus vs Opus](media/Opus_Opus_highlights.gif) | ![Opus vs Dominator](media/Opus_Dominator_highlights.gif) |
+| Game 7: an interception that Opus 1 turns into a score, then a 9-throw Opus 2 drive with a 35-yard shot. [MP4](media/Opus_Opus_highlights.mp4) | Game 4: a 12-throw Opus drive with a 39-yard shot; then Opus throws an interception and the Dominator scores. [MP4](media/Opus_Dominator_highlights.mp4) |
 
 The Dominator vs Calculator clip is at the top of this page. Opus game records are not in the repo (`outputs_dev/` is gitignored); `make_clips.py --opus-data DIR` reads them.
 

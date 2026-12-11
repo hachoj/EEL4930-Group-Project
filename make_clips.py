@@ -14,7 +14,7 @@ import render_full as r
 
 DATA=Path('outputs_dev/dom_rr')
 OPUS_DATA=Path('outputs_dev/opus_rr')  # LLM_vs_*_games.json from the Opus runs (gitignored)
-PAIRINGS=[('Calculator','Scripted'),('Dominator','Calculator'),('Dominator','Scripted'),('LLM','Calculator'),('LLM','Scripted'),('LLM','LLM')]
+PAIRINGS=[('Calculator','Scripted'),('Dominator','Calculator'),('Dominator','Scripted'),('LLM','Calculator'),('LLM','Scripted'),('LLM','LLM'),('LLM','Dominator')]
 # Output of --survey on the dom_rr records (seed 1700 runs, pressure 0.1, reach)
 # and on the Opus records (games to 5, seeds 1700-1709).
 PICKS={
@@ -24,6 +24,7 @@ PICKS={
     'Opus_Calculator':dict(file='LLM_vs_Calculator',game=6,seed=1706,points=[4,7]),  # 4: Opus drops a short throw, Calculator scores; 7: Opus 9-throw drive, 43-yd shot
     'Opus_Scripted':dict(file='LLM_vs_Scripted',game=9,seed=1709,points=[3,4]),      # 3: Opus thrown interception, Scripted scores; 4: Opus 9-throw drive, 32-yd shot
     'Opus_Opus':dict(file='LLM_vs_LLM',game=7,seed=1707,points=[1,8]),               # 1: interception, Opus 1 scores; 8: Opus 2 9-throw drive, 35-yd shot
+    'Opus_Dominator':dict(file='LLM_vs_Dominator',game=4,seed=1704,points=[1,3]),    # 1: Opus 12-throw drive, 39-yd shot; 3: Opus thrown interception, Dominator scores
 }
 
 
